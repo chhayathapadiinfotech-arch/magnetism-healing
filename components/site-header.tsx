@@ -1,8 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import Image from 'next/image'
 import { Menu, MessageCircle } from 'lucide-react'
+import { BrandLogo } from '@/components/brand-logo'
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { useBooking } from '@/components/booking/booking-provider'
 import { NAV_LINKS, PHONE_DISPLAY, whatsappLink } from '@/lib/content'
@@ -15,8 +15,8 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 h-16 border-b border-on-dark/10 bg-sanctuary/85 text-on-dark backdrop-blur-lg">
       <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-4 px-5">
         <div className="flex items-center gap-3">
-          <a href="#top" aria-label="Back to top" className="rounded-full focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none">
-            <Image src="/images/emblem.png" alt="" width={36} height={36} className="h-9 w-9 object-contain" priority />
+          <a href="#top" aria-label="Sacred Energy Vastu, back to top" className="rounded-lg focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none">
+            <BrandLogo className="h-11" priority />
           </a>
           <span className="hidden h-5 w-px bg-gold/50 sm:block" aria-hidden="true" />
           <span className="hidden items-center gap-1.5 rounded-full border border-on-dark/10 bg-on-dark/5 px-2.5 py-1 text-[11px] font-medium text-on-dark/80 sm:inline-flex">
@@ -70,7 +70,7 @@ export function SiteHeader() {
             </SheetTrigger>
             <SheetContent side="right" className="border-on-dark/10 bg-sanctuary p-6 text-on-dark">
               <SheetTitle className="sr-only">Menu</SheetTitle>
-              <Image src="/images/emblem.png" alt="" width={36} height={36} className="h-9 w-9 object-contain" />
+              <BrandLogo className="h-12 self-start" />
               <nav aria-label="Mobile" className="mt-4">
                 <ul className="flex flex-col gap-1">
                   {NAV_LINKS.map((l) => (

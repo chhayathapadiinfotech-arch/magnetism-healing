@@ -1,5 +1,5 @@
-import Image from 'next/image'
 import { MapPin, MessageCircle } from 'lucide-react'
+import { BrandLogo } from '@/components/brand-logo'
 import { NAV_LINKS, PHONE_DISPLAY, whatsappLink } from '@/lib/content'
 
 export function SiteFooter() {
@@ -7,8 +7,8 @@ export function SiteFooter() {
     <footer className="bg-sanctuary py-10 text-on-dark">
       <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5">
         <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
-          <div className="flex items-center gap-3">
-            <Image src="/images/emblem.png" alt="" width={32} height={32} className="h-8 w-8 object-contain" />
+          <div className="flex items-center gap-4">
+            <BrandLogo className="h-14 shrink-0" />
             <p className="max-w-56 text-sm leading-relaxed text-on-dark/75">
               Holistic Magnetism Healing & Conscious Energy Alignment
             </p>
