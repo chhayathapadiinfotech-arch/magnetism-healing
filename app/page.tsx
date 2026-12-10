@@ -7,6 +7,7 @@ import { Offerings } from '@/components/offerings'
 import { GuideTestimonials } from '@/components/guide-testimonials'
 import { FaqBooking } from '@/components/faq-booking'
 import { SiteFooter } from '@/components/site-footer'
+import { WhatsappFloat } from '@/components/whatsapp-float'
 
 export default function Page() {
   return (
@@ -21,6 +22,7 @@ export default function Page() {
         <FaqBooking />
       </main>
       <SiteFooter />
+      <WhatsappFloat />
     </BookingProvider>
   )
 }
