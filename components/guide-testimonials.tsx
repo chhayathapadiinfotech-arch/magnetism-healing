@@ -1,0 +1,111 @@
+'use client'
+
+import { useState } from 'react'
+import Image from 'next/image'
+import { ChevronLeft, ChevronRight, Quote, Star } from 'lucide-react'
+import { TESTIMONIALS } from '@/lib/content'
+import { cn } from '@/lib/utils'
+
+export function GuideTestimonials() {
+  const [index, setIndex] = useState(0)
+  const t = TESTIMONIALS[index]
+  const go = (dir: 1 | -1) => setIndex((i) => (i + dir + TESTIMONIALS.length) % TESTIMONIALS.length)
+
+  return (
+    <section id="guide" className="scroll-mt-16 bg-card py-16">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 items-stretch gap-8 px-5 lg:grid-cols-12">
+        <div className="flex flex-col gap-6 rounded-3xl bg-sanctuary p-7 text-on-dark lg:col-span-5">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold">Your Guide</p>
+          <div className="flex items-center gap-4">
+            <Image
+              src="/images/guide.png"
+              alt="Portrait of Sandeep Sharma"
+              width={96}
+              height={96}
+              className="h-20 w-20 rounded-2xl object-cover"
+            />
+            <div className="flex flex-col gap-0.5">
+              <h2 className="font-serif text-3xl leading-tight">Sandeep Sharma</h2>
+              <p className="text-sm text-on-dark/70">Holistic Spiritual & Magnetism Practitioner</p>
+            </div>
+          </div>
+          <p className="leading-relaxed text-on-dark/80">
+            Sandeep guides seekers through Magnetism Healing and The Ultimate Javanese Magnetism with an ethical,
+            mentor-first approach. His work is practical and fear-free — helping people find steady clarity, calm
+            presence and a magnetism that feels entirely their own.
+          </p>
+          <dl className="mt-auto grid grid-cols-2 divide-x divide-on-dark/15 rounded-2xl border border-on-dark/10 bg-sanctuary-raised py-4">
+            <div className="flex flex-col items-center gap-0.5">
+              <dt className="sr-only">Workshops</dt>
+              <dd className="font-serif text-3xl text-gold">50+</dd>
+              <dd className="text-xs text-on-dark/70">Workshops</dd>
+            </div>
+            <div className="flex flex-col items-center gap-0.5">
+              <dt className="sr-only">Healers trained</dt>
+              <dd className="font-serif text-3xl text-gold">45+</dd>
+              <dd className="text-xs text-on-dark/70">Healers Trained</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div
+          className="flex flex-col justify-between gap-8 rounded-3xl bg-linen p-7 lg:col-span-7"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Client voices"
+        >
+          <div className="flex items-center justify-between">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-bronze">Client Voices</p>
+            <Quote className="size-8 text-gold/40" aria-hidden="true" />
+          </div>
+          <figure key={index} className="animate-rise-in flex flex-col gap-5" aria-live="polite">
+            <div className="flex gap-1" aria-label="5 out of 5 stars">
+              {Array.from({ length: 5 }).map((_, i) => (
+                <Star key={i} className="size-4 fill-gold text-gold" aria-hidden="true" />
+              ))}
+            </div>
+            <blockquote className="font-serif text-2xl leading-snug text-pretty text-ink lg:text-3xl">
+              &ldquo;{t.quote}&rdquo;
+            </blockquote>
+            <figcaption className="flex flex-wrap items-center gap-3">
+              <span className="font-semibold text-ink">{t.name}</span>
+              <span className="rounded-full bg-leaf/10 px-2.5 py-1 text-xs font-semibold text-leaf">{t.tag}</span>
+            </figcaption>
+          </figure>
+          <div className="flex items-center justify-between">
+            <div className="flex gap-2">
+              {TESTIMONIALS.map((item, i) => (
+                <button
+                  key={item.name}
+                  type="button"
+                  onClick={() => setIndex(i)}
+                  aria-label={`Show testimonial from ${item.name}`}
+                  aria-current={i === index}
+                  className={cn('h-1.5 rounded-full transition-all', i === index ? 'w-6 bg-sanctuary' : 'w-1.5 bg-sanctuary/20')}
+                />
+              ))}
+            </div>
+            <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={() => go(-1)}
+                aria-label="Previous testimonial"
+                className="flex size-10 items-center justify-center rounded-full border border-sanctuary/15 bg-card text-ink transition-colors hover:bg-sanctuary hover:text-on-dark"
+              >
+                <ChevronLeft className="size-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => go(1)}
+                aria-label="Next testimonial"
+                className="flex size-10 items-center justify-center rounded-full bg-sanctuary text-on-dark transition-colors hover:bg-sanctuary-raised"
+              >
+                <ChevronRight className="size-4" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

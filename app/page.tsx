@@ -1,0 +1,26 @@
+import { BookingProvider } from '@/components/booking/booking-provider'
+import { SiteHeader } from '@/components/site-header'
+import { Hero } from '@/components/hero'
+import { EnergyShift } from '@/components/energy-shift'
+import { Philosophy } from '@/components/philosophy'
+import { Offerings } from '@/components/offerings'
+import { GuideTestimonials } from '@/components/guide-testimonials'
+import { FaqBooking } from '@/components/faq-booking'
+import { SiteFooter } from '@/components/site-footer'
+
+export default function Page() {
+  return (
+    <BookingProvider>
+      <SiteHeader />
+      <main>
+        <Hero />
+        <EnergyShift />
+        <Philosophy />
+        <Offerings />
+        <GuideTestimonials />
+        <FaqBooking />
+      </main>
+      <SiteFooter />
+    </BookingProvider>
+  )
+}
