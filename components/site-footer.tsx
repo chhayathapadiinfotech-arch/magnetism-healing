@@ -7,12 +7,7 @@ export function SiteFooter() {
     <footer className="bg-sanctuary py-10 text-on-dark">
       <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5">
         <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
-          <div className="flex items-center gap-4">
-            <BrandLogo className="h-14 shrink-0" />
-            <p className="max-w-56 text-sm leading-relaxed text-on-dark/75">
-              Holistic Magnetism Healing & Conscious Energy Alignment
-            </p>
-          </div>
+          <BrandLogo className="h-20 shrink-0 px-3 py-1.5" />
           <nav aria-label="Footer">
             <ul className="flex flex-wrap gap-x-6 gap-y-2">
               {NAV_LINKS.map((l) => (

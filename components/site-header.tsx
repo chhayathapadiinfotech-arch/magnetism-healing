@@ -18,14 +18,6 @@ export function SiteHeader() {
           <a href="#top" aria-label="Sacred Energy Vastu, back to top" className="rounded-lg focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none">
             <BrandLogo className="h-11" priority />
           </a>
-          <span className="hidden h-5 w-px bg-gold/50 sm:block" aria-hidden="true" />
-          <span className="hidden items-center gap-1.5 rounded-full border border-on-dark/10 bg-on-dark/5 px-2.5 py-1 text-[11px] font-medium text-on-dark/80 sm:inline-flex">
-            <span className="relative flex size-1.5">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-gold opacity-60" />
-              <span className="relative inline-flex size-1.5 rounded-full bg-gold" />
-            </span>
-            Accepting 1-on-1 Sessions
-          </span>
         </div>
 
         <nav aria-label="Primary" className="hidden lg:block">
