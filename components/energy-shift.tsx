@@ -1,102 +1,58 @@
-'use client'
-
-import { useState } from 'react'
-import { Brain, Feather, Sparkles, ShieldCheck } from 'lucide-react'
-import { SHIFT_CARDS } from '@/lib/content'
-import { cn } from '@/lib/utils'
-
-const ICONS = [Brain, Feather, Sparkles]
+﻿import Image from 'next/image'
 
 export function EnergyShift() {
-  const [after, setAfter] = useState(false)
-
   return (
-    <section id="shift" className="scroll-mt-16 bg-linen py-16">
-      <div className="mx-auto flex max-w-6xl flex-col items-center px-5">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-bronze">The Energy State Shift</p>
-        <h2 className="mt-3 max-w-2xl text-center font-serif text-4xl leading-tight text-balance text-ink lg:text-5xl">
-          Feel the difference <em className="text-leaf">alignment</em> makes
-        </h2>
-
-        <div
-          role="tablist"
-          aria-label="Energy state"
-          className="mt-8 grid w-full max-w-xl grid-cols-2 gap-1 rounded-full border border-sanctuary/10 bg-card p-1 shadow-sm"
-        >
-          {[
-            { value: false, label: 'Before Alignment', sub: 'Scattered Energy' },
-            { value: true, label: 'After Magnetism', sub: 'Grounded Flow' },
-          ].map((opt) => {
-            const active = after === opt.value
-            return (
-              <button
-                key={opt.label}
-                role="tab"
-                aria-selected={active}
-                aria-controls="shift-panel"
-                onClick={() => setAfter(opt.value)}
-                className={cn(
-                  'flex flex-col items-center rounded-full px-3 py-2.5 transition-all duration-300 sm:flex-row sm:justify-center sm:gap-1.5',
-                  active ? (opt.value ? 'bg-sanctuary text-on-dark' : 'bg-gold-soft text-ink') : 'text-ink-muted hover:text-ink',
-                )}
-              >
-                <span className="text-sm font-semibold">{opt.label}</span>
-                <span className={cn('text-xs', active && opt.value ? 'text-gold' : 'opacity-70')}>
-                  <span className="hidden sm:inline">· </span>
-                  {opt.sub}
-                </span>
-              </button>
-            )
-          })}
+    <section id="shift" className="scroll-mt-16 overflow-hidden bg-linen py-20 sm:py-24">
+      <div className="mx-auto max-w-6xl px-5">
+        <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-bronze">A practice rooted in tradition</p>
+          <h2 className="mt-4 font-serif text-4xl leading-tight text-balance text-ink sm:text-5xl lg:text-6xl">
+            The Ultimate Javanese <em className="text-leaf">Magnetism</em>
+          </h2>
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
+            Discover the practice through a personal introduction and a moment from Sandeep Sharma’s learning journey.
+          </p>
         </div>
 
-        <div id="shift-panel" role="tabpanel" aria-live="polite" className="mt-10 grid w-full grid-cols-1 gap-5 md:grid-cols-3">
-          {SHIFT_CARDS.map((card, i) => {
-            const Icon = ICONS[i]
-            return (
-              <article
-                key={card.title}
-                className={cn(
-                  'relative flex flex-col gap-4 overflow-hidden rounded-2xl border p-6 transition-all duration-500',
-                  after ? 'border-leaf/25 bg-card shadow-md' : 'border-sanctuary/10 bg-card/70',
-                )}
+        <div className="grid items-stretch gap-5 lg:grid-cols-12 lg:gap-6">
+          <article className="overflow-hidden rounded-[2rem] border border-sanctuary/10 bg-white p-3 shadow-xl shadow-sanctuary/10 lg:col-span-8">
+            <div className="relative overflow-hidden rounded-[1.5rem] bg-sanctuary">
+              <video
+                className="aspect-video w-full object-cover"
+                controls
+                playsInline
+                preload="metadata"
+                aria-label="Introduction to The Ultimate Javanese Magnetism"
               >
-                <div className="flex items-center justify-between">
-                  <span
-                    className={cn(
-                      'flex size-10 items-center justify-center rounded-xl transition-colors duration-500',
-                      after ? 'bg-leaf text-on-dark' : 'bg-gold-soft text-bronze',
-                    )}
-                  >
-                    <Icon className="size-5" aria-hidden="true" />
-                  </span>
-                  <span
-                    className={cn(
-                      'rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-widest transition-colors duration-500',
-                      after ? 'bg-leaf/10 text-leaf' : 'bg-bronze/10 text-bronze',
-                    )}
-                  >
-                    {after ? 'Aligned' : 'Scattered'}
-                  </span>
-                </div>
-                <h3 className="font-serif text-2xl text-ink">{card.title}</h3>
-                <p key={String(after)} className="animate-rise-in leading-relaxed text-ink-muted">
-                  {after ? card.after : card.before}
-                </p>
-                <div className="mt-auto h-1 overflow-hidden rounded-full bg-sanctuary/5">
-                  <div
-                    className={cn('h-full rounded-full transition-all duration-700', after ? 'w-full bg-leaf' : 'w-1/4 bg-bronze/60')}
-                  />
-                </div>
-              </article>
-            )
-          })}
-        </div>
+                <source src="/videos/javanese-magnetism.mp4" type="video/mp4" />
+                Your browser does not support the video element.
+              </video>
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-3 px-3 pb-2 pt-5 sm:px-5 sm:pb-3">
+              <div>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-bronze">Watch the introduction</p>
+                <h3 className="mt-1 font-serif text-2xl text-ink">Explore the practice</h3>
+              </div>
+              <span className="rounded-full bg-gold-soft px-4 py-2 text-xs font-semibold text-ink">The Ultimate Javanese Magnetism</span>
+            </div>
+          </article>
 
-        <p className="mt-8 inline-flex items-center gap-2 text-sm text-ink-muted">
-          <ShieldCheck className="size-4 text-leaf" aria-hidden="true" />
-          100% non-invasive, ethical, and rooted in grounded awareness.
-        </p>
+          <article className="group relative min-h-[420px] overflow-hidden rounded-[2rem] bg-sanctuary shadow-xl shadow-sanctuary/15 lg:col-span-4">
+            <Image
+              src="/images/sandeep-award.webp"
+              alt="Sandeep Sharma receiving his Magnetism Healing certificate"
+              fill
+              sizes="(min-width: 1024px) 34vw, 100vw"
+              className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-sanctuary via-sanctuary/15 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-6 text-on-dark sm:p-7">
+              <span className="inline-flex rounded-full border border-white/25 bg-sanctuary/55 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-gold backdrop-blur-sm">Sandeep Sharma</span>
+              <h3 className="mt-4 font-serif text-3xl leading-tight sm:text-4xl">A journey of learning</h3>
+              <p className="mt-2 max-w-sm text-sm leading-relaxed text-on-dark/80">A moment celebrating his completion of The Ultimate Javanese Magnetism training.</p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
   )

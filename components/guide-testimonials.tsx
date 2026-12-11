@@ -14,26 +14,29 @@ export function GuideTestimonials() {
   return (
     <section id="guide" className="scroll-mt-16 bg-card py-16">
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-stretch gap-8 px-5 lg:grid-cols-12">
-        <div className="flex flex-col gap-6 rounded-3xl bg-sanctuary p-7 text-on-dark lg:col-span-5">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold">Your Guide</p>
-          <div className="flex items-center gap-4">
+        <div className="overflow-hidden rounded-3xl bg-sanctuary text-on-dark shadow-xl shadow-sanctuary/10 lg:col-span-5">
+          <div className="relative h-72 sm:h-96 lg:h-[22rem]">
             <Image
-              src="/images/guide.png"
-              alt="Portrait of Sandeep Sharma"
-              width={96}
-              height={96}
-              className="h-20 w-20 rounded-2xl object-cover"
+              src="/images/sandeep-sharma.webp"
+              alt="Sandeep Sharma holding magnetic healing rods"
+              fill
+              sizes="(min-width: 1024px) 42vw, 100vw"
+              className="object-cover object-[center_28%]"
+              priority
             />
-            <div className="flex flex-col gap-0.5">
-              <h2 className="font-serif text-3xl leading-tight">Sandeep Sharma</h2>
-              <p className="text-sm text-on-dark/70">Holistic Spiritual & Magnetism Practitioner</p>
+            <div className="absolute inset-0 bg-gradient-to-t from-sanctuary via-sanctuary/15 to-transparent" />
+            <p className="absolute left-6 top-6 rounded-full border border-white/25 bg-sanctuary/70 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-gold backdrop-blur-sm">Your Guide</p>
+            <div className="absolute inset-x-6 bottom-5">
+              <h2 className="font-serif text-4xl leading-tight sm:text-5xl">Sandeep Sharma</h2>
+              <p className="mt-2 max-w-xs text-sm leading-relaxed text-on-dark/85">Holistic Spiritual &amp; Magnetism Practitioner</p>
             </div>
           </div>
-          <p className="leading-relaxed text-on-dark/80">
-            Sandeep guides seekers through Magnetism Healing and The Ultimate Javanese Magnetism with an ethical,
-            mentor-first approach. His work is practical and fear-free — helping people find steady clarity, calm
-            presence and a magnetism that feels entirely their own.
-          </p>
+          <div className="flex flex-col gap-6 p-6 sm:p-7">
+            <p className="leading-relaxed text-on-dark/80">
+              Sandeep guides seekers through Magnetism Healing and The Ultimate Javanese Magnetism with an ethical,
+              mentor-first approach. His work is practical and fear-free, helping people find steady clarity, calm
+              presence and a magnetism that feels entirely their own.
+            </p>
           <dl className="mt-auto grid grid-cols-2 divide-x divide-on-dark/15 rounded-2xl border border-on-dark/10 bg-sanctuary-raised py-4">
             <div className="flex flex-col items-center gap-0.5">
               <dt className="sr-only">Workshops</dt>
@@ -46,6 +49,7 @@ export function GuideTestimonials() {
               <dd className="text-xs text-on-dark/70">Healers Trained</dd>
             </div>
           </dl>
+          </div>
         </div>
 
         <div
