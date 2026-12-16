@@ -20,8 +20,8 @@ export function SiteHeader() {
           </a>
         </div>
 
-        <nav aria-label="Primary" className="hidden lg:block">
-          <ul className="flex items-center gap-7">
+        <nav aria-label="Primary" className="hidden xl:block">
+          <ul className="flex items-center gap-4">
             {NAV_LINKS.map((l) => (
               <li key={l.href}>
                 <a
@@ -37,15 +37,6 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-4">
-          <a
-            href={whatsappLink()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden items-center gap-1.5 text-sm font-medium text-on-dark/75 transition-colors hover:text-gold xl:inline-flex"
-          >
-            <MessageCircle className="size-4" aria-hidden="true" />
-            {PHONE_DISPLAY}
-          </a>
           <button
             type="button"
             onClick={() => openBooking()}
@@ -56,7 +47,7 @@ export function SiteHeader() {
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger
               aria-label="Open menu"
-              className="inline-flex size-9 items-center justify-center rounded-lg border border-on-dark/15 text-on-dark lg:hidden"
+              className="inline-flex size-9 items-center justify-center rounded-lg border border-on-dark/15 text-on-dark xl:hidden"
             >
               <Menu className="size-4" />
             </SheetTrigger>

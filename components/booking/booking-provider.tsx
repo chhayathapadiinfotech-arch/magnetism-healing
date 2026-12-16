@@ -9,7 +9,9 @@ import type { OfferingId } from '@/lib/content'
 type BookingContextValue = {
   offering: OfferingId
   setOffering: (id: OfferingId) => void
-  openBooking: (id?: OfferingId) => void
+  sessionFocus: string | null
+  setSessionFocus: (session: string | null) => void
+  openBooking: (id?: OfferingId, session?: string) => void
 }
 
 const BookingContext = createContext<BookingContextValue | null>(null)
@@ -22,14 +24,16 @@ export function useBooking() {
 
 export function BookingProvider({ children }: { children: React.ReactNode }) {
   const [offering, setOffering] = useState<OfferingId>('healing')
+  const [sessionFocus, setSessionFocus] = useState<string | null>(null)
   const [open, setOpen] = useState(false)
 
-  const openBooking = useCallback((id?: OfferingId) => {
+  const openBooking = useCallback((id?: OfferingId, session?: string) => {
     if (id) setOffering(id)
+    setSessionFocus(session ?? null)
     setOpen(true)
   }, [])
 
-  const value = useMemo(() => ({ offering, setOffering, openBooking }), [offering, openBooking])
+  const value = useMemo(() => ({ offering, setOffering, sessionFocus, setSessionFocus, openBooking }), [offering, sessionFocus, openBooking])
 
   return (
     <BookingContext.Provider value={value}>

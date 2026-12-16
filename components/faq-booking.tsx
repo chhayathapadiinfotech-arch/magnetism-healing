@@ -22,9 +22,11 @@ export function FaqBooking() {
             ))}
           </Accordion>
           <aside className="rounded-2xl border border-sanctuary/10 bg-card p-5 text-sm leading-relaxed text-ink-muted">
-            <h3 className="font-semibold text-ink">Important practice information</h3>
-            <p className="mt-2">UJM is an esoteric and spiritual practice. References to energy, chakras, aura and magnetism describe the practice framework, not scientifically established mechanisms or medical efficacy. Sessions do not diagnose, prevent, treat or cure health conditions and are not a substitute for professional healthcare. Results vary and are not guaranteed.</p>
-            <p className="mt-2">All sessions and training are voluntary and consent-based. Official UJM branding, certification and teaching permissions require the founder’s authorisation. Ancient Middle East Magnetism is a separate programme and is not included in these UJM offerings.</p>
+            <h3 className="font-semibold text-ink">Important Disclaimer</h3>
+            <p className="mt-2">Ultimate Javanese Magnetism is presented as an esoteric and spiritual practice. References to energy, chakras, aura, magnetism, planetary energies and related concepts describe the practice framework; they are not claims of scientifically established mechanisms or medical efficacy.</p>
+            <p className="mt-2">All sessions and training are voluntary and consent-based. No practice is intended to control another person or override their free will. Sleep-induction, magnetic-trance and influence-related techniques must only be undertaken with informed consent and appropriate safeguards.</p>
+            <p className="mt-2">UJM sessions do not diagnose, prevent, treat or cure medical or mental-health conditions and must not replace professional healthcare. Please continue prescribed treatment and consult qualified healthcare professionals for medical concerns.</p>
+            <p className="mt-2">Official UJM branding, training materials, certification and teaching permissions are subject to the founder&apos;s authorisation.</p>
           </aside>
         </div>
         <div className="lg:col-span-6">

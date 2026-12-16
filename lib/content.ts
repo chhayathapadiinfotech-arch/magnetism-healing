@@ -7,11 +7,14 @@ export function whatsappLink(message?: string) {
 }
 
 export const NAV_LINKS = [
+  { label: 'Home', href: '#top' },
   { label: 'About UJM', href: '#shift' },
-  { label: 'UJM Framework', href: '#philosophy' },
-  { label: 'Sessions & Training', href: '#offerings' },
+  { label: 'Individual Sessions', href: '#offerings' },
+  { label: 'Advanced Practices', href: '#advanced-practices' },
+  { label: 'Learn UJM', href: '#learn-ujm' },
   { label: 'About Sandeep', href: '#guide' },
-  { label: 'FAQ', href: '#faq' },
+  { label: 'FAQs', href: '#faq' },
+  { label: 'Contact / Book', href: '#book' },
 ] as const
 
 export type OfferingId = 'healing' | 'javanese' | 'reset' | 'training'
@@ -121,19 +124,31 @@ export const SHIFT_CARDS = [
 export const CHAPTERS = [
   {
     title: 'A system developed by Magis Dodie',
-    body: 'Ultimate Javanese Magnetism is an esoteric magnetism system developed by Magis Dodie, inspired by Javanese spiritual traditions. Its energy concepts describe the framework of the practice, not scientifically established human physiology.',
+    body: 'Ultimate Javanese Magnetism is an esoteric system developed by Magis Dodie, inspired by Java’s spiritual traditions and associated in the training material with Kanjeng Panembahan Senopati Mataram. It describes a subtle-energy model for spiritual practice, not established human physiology.',
   },
   {
-    title: 'The UJM framework',
-    body: 'The training describes connecting with an energy source, attracting and absorbing energy, amplifying the connection, then programming and directing it toward an intention. These are spiritual practice concepts.',
+    title: 'Access',
+    body: 'Connect with a particular energy source as described within the system’s spiritual framework.',
   },
   {
-    title: 'Selected personal practices',
-    body: 'Sessions may explore personal magnetism, energy awareness, chakra and aura concepts, emotional reflection, confidence and selected advanced practices, according to suitability and consent.',
+    title: 'Attract',
+    body: 'Draw the selected energy into the practitioner’s energetic framework, according to the UJM model.',
   },
   {
-    title: 'A clear and ethical approach',
-    body: 'Experiences are subjective and outcomes are not guaranteed. UJM is a spiritual practice, not a substitute for medical, mental-health or other professional care.',
+    title: 'Absorb',
+    body: 'Receive and integrate the energy through focused spiritual practice.',
+  },
+  {
+    title: 'Amplify',
+    body: 'Strengthen the energetic connection through continued practice and attention.',
+  },
+  {
+    title: 'Programme and direct',
+    body: 'Work with the energy toward a defined intention or application, with guidance, care and respect for personal choice.',
+  },
+  {
+    title: 'A modem as a teaching analogy',
+    body: 'Training material compares developing a connection with different energy sources to an internet connection or modem. This analogy explains the system’s spiritual model; it is not a scientific account of the body.',
   },
 ] as const
 
@@ -166,47 +181,31 @@ export const TESTIMONIALS = [
 
 export const FAQS = [
   {
-    q: 'What is Ultimate Javanese Magnetism?',
-    a: 'UJM is an esoteric magnetism system developed by Magis Dodie and inspired by Javanese spiritual traditions. Its energy model describes the practice, not a scientifically established explanation of human physiology.',
+    q: "What is Ultimate Javanese Magnetism?",
+    a: "Ultimate Javanese Magnetism is an esoteric magnetism system developed by Magis Dodie, inspired by Javanese spiritual traditions. It includes practices involving subtle energy, personal magnetism and selected applications of magnetism.",
   },
   {
-    q: 'What training has Sandeep completed?',
-    a: 'Sandeep Sharma has completed Master-level training in UJM directly under its founder, Magis Dodie. This describes his training and does not itself imply permission to issue official UJM certification or teach the complete curriculum.',
+    q: "Who developed UJM?",
+    a: "UJM was developed by Magis Dodie. The training material traces its inspiration to the Javanese esoteric tradition associated with Kanjeng Panembahan Senopati Mataram.",
   },
   {
-    q: 'Can I learn or receive initiation in UJM?',
-    a: 'You can enquire about selected learning and individual initiation opportunities. Programme scope and authorisation will be explained before enrolment. Official UJM certification, practitioner recognition and teaching permissions require the founder’s express authorisation.',
+    q: "What is the practitioner's training level?",
+    a: "Sandeep Sharma has completed Master-level training directly under Magis Dodie.",
   },
   {
-    q: 'Does UJM replace medical treatment?',
-    a: 'No. UJM is an esoteric and spiritual practice. It does not diagnose, prevent, treat or cure medical or mental-health conditions and is not a substitute for professional healthcare.',
+    q: "Can I experience UJM remotely?",
+    a: "Selected distance magnetism practices are included in the UJM curriculum. Remote sessions may be offered where suitable. Experiences are subjective and outcomes are not guaranteed.",
   },
   {
-    q: 'Are outcomes guaranteed?',
-    a: 'No. Experiences are subjective and vary by individual. No outcomes are guaranteed for health, relationships, business, finances or other personal circumstances.',
+    q: "Can I learn UJM?",
+    a: "Sacred Energy Vastu intends to offer authorised individual training and initiation opportunities. The availability and scope of each programme will be explained before enrolment. Official recognition and teaching permissions remain subject to the founder's authorisation.",
   },
   {
-    q: 'Are practices always voluntary?',
-    a: 'Yes. Sessions and training are consent-based. Trance, sleep-induction or influence-related techniques require informed consent and appropriate safeguards; no practice is intended to control another person or override their choices.',
+    q: "Does UJM replace medical treatment?",
+    a: "No. UJM is an esoteric and spiritual practice. It is not a substitute for medical diagnosis, treatment, psychological care or professional healthcare. Please continue any prescribed treatment and consult qualified healthcare professionals for medical concerns.",
   },
   {
-    q: 'What does a Magnetism Healing session feel like?',
-    a: 'People may experience sessions differently. Practices are voluntary and explained in advance; you remain in control throughout. No particular sensation or outcome is promised.',
-  },
-  {
-    q: 'What makes The Ultimate Javanese Magnetism unique?',
-    a: 'UJM uses a framework of accessing, attracting, absorbing, amplifying, programming and directing subtle energy. This describes the system’s spiritual model, not a scientifically established mechanism.',
-  },
-  {
-    q: 'Is an online session as effective as in-person?',
-    a: 'Selected distance practices may be offered where suitable. Experiences are subjective and cannot be guaranteed. In-person sessions are available in Greater Noida by appointment.',
-  },
-  {
-    q: 'Is your approach ethical and fear-free?',
-    a: 'Sessions are voluntary and consent-based. UJM is a spiritual practice and does not replace professional medical or mental-health care.',
-  },
-  {
-    q: 'How should I prepare for my first session?',
-    a: 'Wear comfortable clothing, stay hydrated, and choose a quiet space if joining online. Arrive with an open mind and a sense of what you would like to feel more of. That is all you need.',
+    q: "Are results guaranteed?",
+    a: "No. Individual experiences vary. No guaranteed outcomes are promised for health, relationships, business, finances or other personal circumstances.",
   },
 ] as const

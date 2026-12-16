@@ -7,6 +7,49 @@ import { useBooking } from '@/components/booking/booking-provider'
 import { INTENTIONS, OFFERINGS, type IntentionId } from '@/lib/content'
 import { cn } from '@/lib/utils'
 
+const INDIVIDUAL_UJM_SESSIONS = [
+  {
+    title: 'Personal Magnetism Session',
+    description: 'Explore selected UJM practices for personal magnetism, energetic sensitivity and inner strength, shaped around your goals and practitioner assessment.',
+  },
+  {
+    title: 'Chakra & Aura Magnetism Session',
+    description: 'A specialised session with UJM practices associated with the main chakras, aura and energetic awareness, intended to support a balanced and centred personal experience.',
+  },
+  {
+    title: 'Emotional Energy Balancing',
+    description: 'Selected magnetism practices for emotional reflection, relaxation and personal awareness in a supportive spiritual-wellness session.',
+  },
+  {
+    title: 'Charisma & Magnetic Personality',
+    description: 'Explore practices associated with personal presence, confidence, communication and self-expression.',
+  },
+  {
+    title: 'Love & Relationship Magnetism',
+    description: 'A personal-development session focused on self-confidence, emotional openness and relationship intentions. The work is centred on your own mindset and respects the choices of every person.',
+  },
+  {
+    title: 'Business & Abundance Magnetism',
+    description: 'Explore selected practices associated with abundance intentions, personal confidence, productivity and business goals. This spiritual practice does not promise financial or commercial outcomes.',
+  },
+  {
+    title: 'Energetic Protection & Cleansing',
+    description: 'Selected UJM techniques associated with personal energetic protection, cleansing and balancing within the spiritual practice framework.',
+  },
+  {
+    title: 'Distance Magnetism Session',
+    description: 'Selected magnetism practices offered remotely when suitable. Experiences are subjective and outcomes cannot be guaranteed.',
+  },
+  {
+    title: 'Magnetised Water & Specialised Mantra Practices',
+    description: 'Explore selected UJM techniques involving magnetised water and specialised mantras, as described in the training curriculum.',
+  },
+  {
+    title: 'Advanced Master-Level Session',
+    description: 'An advanced session for suitable individuals involving selected higher-level UJM practices, determined by training scope, suitability and consent.',
+  },
+] as const
+
 export function Offerings() {
   const { openBooking } = useBooking()
   const [intention, setIntention] = useState<IntentionId>('all')
@@ -109,6 +152,33 @@ export function Offerings() {
             )
           })}
         </div>
+
+        <div id="individual-ujm-sessions" className="mt-16 w-full scroll-mt-24">
+          <div className="mx-auto mb-8 max-w-3xl text-center">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-bronze">One-to-one UJM offerings</p>
+            <h3 className="mt-3 font-serif text-3xl leading-tight text-ink sm:text-4xl">Individual UJM Sessions</h3>
+            <p className="mt-3 leading-relaxed text-ink-muted">Choose a session to begin an enquiry. The specific practices are discussed with you and depend on suitability, consent and authorisation.</p>
+          </div>
+          <div className="grid items-stretch gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {INDIVIDUAL_UJM_SESSIONS.map((session) => (
+              <article key={session.title} className="flex flex-col rounded-2xl border border-sanctuary/10 bg-card p-5 text-left shadow-sm">
+                <div className="flex items-start gap-3">
+                  <Sparkle className="mt-1 size-4 shrink-0 text-gold-deep" aria-hidden="true" />
+                  <h4 className="font-serif text-2xl leading-tight text-ink">{session.title}</h4>
+                </div>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-muted">{session.description}</p>
+                <button
+                  type="button"
+                  onClick={() => openBooking('javanese', session.title)}
+                  className="mt-5 h-10 rounded-lg border border-sanctuary/20 text-sm font-semibold text-ink transition-colors hover:border-sanctuary hover:bg-sanctuary hover:text-on-dark"
+                >
+                  Enquire about this session
+                </button>
+              </article>
+            ))}
+          </div>
+        </div>
+
       </div>
     </section>
   )

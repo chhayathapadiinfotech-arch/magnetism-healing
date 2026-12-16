@@ -15,12 +15,12 @@ const fieldClass =
   'h-11 rounded-xl border-sanctuary/15 bg-linen/60 px-3.5 text-[15px] text-ink placeholder:text-ink-muted/70 focus-visible:border-leaf focus-visible:ring-leaf/20'
 
 export function BookingForm({ idPrefix }: { idPrefix: string }) {
-  const { offering, setOffering } = useBooking()
+  const { offering, setOffering, sessionFocus, setSessionFocus } = useBooking()
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [mode, setMode] = useState<Mode>('Online')
   const [error, setError] = useState<string | null>(null)
-  const [submitted, setSubmitted] = useState<null | { name: string; offering: string; mode: Mode; phone: string }>(null)
+  const [submitted, setSubmitted] = useState<null | { name: string; offering: string; sessionFocus: string | null; mode: Mode; phone: string }>(null)
 
   const offeringTitle = OFFERINGS.find((o) => o.id === offering)?.title ?? ''
 
@@ -31,21 +31,22 @@ export function BookingForm({ idPrefix }: { idPrefix: string }) {
     if (trimmedName.length < 2) return setError('Please enter your name.')
     if (digits.length < 10 || digits.length > 13) return setError('Please enter a valid WhatsApp number.')
     setError(null)
-    setSubmitted({ name: trimmedName, offering: offeringTitle, mode, phone })
+    setSubmitted({ name: trimmedName, offering: offeringTitle, sessionFocus, mode, phone })
     toast.success('Consultation requested', {
-      description: `${offeringTitle} · ${mode}. We'll reach out on WhatsApp shortly.`,
+      description: `${sessionFocus ?? offeringTitle} · ${mode}. We'll reach out on WhatsApp shortly.`,
     })
   }
 
   if (submitted) {
-    const message = `Hello, I'm ${submitted.name}. I'd like to book: ${submitted.offering} (${submitted.mode}). My WhatsApp: ${submitted.phone}`
+    const requestedService = submitted.sessionFocus ?? submitted.offering
+    const message = `Hello, I'm ${submitted.name}. I'd like to book: ${requestedService} (${submitted.mode}). My WhatsApp: ${submitted.phone}`
     return (
       <div className="flex flex-col items-start gap-4 rounded-2xl bg-linen p-6" role="status">
         <CheckCircle2 className="size-8 text-leaf" aria-hidden="true" />
         <div className="flex flex-col gap-1">
           <p className="font-serif text-2xl leading-tight text-ink">Thank you, {submitted.name}.</p>
           <p className="leading-relaxed text-ink-muted">
-            Your request for <span className="font-semibold text-ink">{submitted.offering}</span> ({submitted.mode}) is
+            Your request for <span className="font-semibold text-ink">{submitted.sessionFocus ?? submitted.offering}</span> ({submitted.mode}) is
             noted. Send it on WhatsApp to lock in your preferred time.
           </p>
         </div>
@@ -65,6 +66,7 @@ export function BookingForm({ idPrefix }: { idPrefix: string }) {
               setSubmitted(null)
               setName('')
               setPhone('')
+              setSessionFocus(null)
             }}
             className="text-sm font-semibold text-ink-muted underline-offset-4 hover:text-ink hover:underline"
           >
@@ -116,7 +118,10 @@ export function BookingForm({ idPrefix }: { idPrefix: string }) {
         <select
           id={`${idPrefix}-offering`}
           value={offering}
-          onChange={(e) => setOffering(e.target.value as OfferingId)}
+          onChange={(e) => {
+            setOffering(e.target.value as OfferingId)
+            setSessionFocus(null)
+          }}
           className={cn(fieldClass, 'w-full border outline-none focus-visible:ring-3')}
         >
           {OFFERINGS.map((o) => (
@@ -126,6 +131,11 @@ export function BookingForm({ idPrefix }: { idPrefix: string }) {
           ))}
         </select>
       </div>
+      {sessionFocus && (
+        <p className="rounded-xl border border-leaf/20 bg-leaf/5 px-3.5 py-3 text-sm leading-relaxed text-ink">
+          Session enquiry: <span className="font-semibold">{sessionFocus}</span>
+        </p>
+      )}
       <fieldset className="flex flex-col gap-1.5">
         <legend className="mb-1.5 text-sm font-semibold text-ink">Session format</legend>
         <div className="grid grid-cols-2 gap-1 rounded-xl bg-linen p-1" role="radiogroup">
@@ -163,7 +173,7 @@ export function BookingForm({ idPrefix }: { idPrefix: string }) {
         Request Consultation
       </button>
       <a
-        href={whatsappLink('Hello, I would like to know more about Magnetism Healing.')}
+        href={whatsappLink(`Hello, I would like to know more about ${sessionFocus ?? offeringTitle}.`)}
         target="_blank"
         rel="noopener noreferrer"
         className="inline-flex items-center justify-center gap-2 text-sm font-medium text-ink-muted transition-colors hover:text-leaf"

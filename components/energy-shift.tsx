@@ -7,11 +7,24 @@ export function EnergyShift() {
         <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
           <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-bronze">Ultimate Javanese Magnetism</p>
           <h2 className="mt-4 font-serif text-4xl leading-tight text-balance text-ink sm:text-5xl lg:text-6xl">
-            The Ultimate Javanese <em className="text-leaf">Magnetism</em>
+            A Different Approach to <em className="text-leaf">Energy Work</em>
           </h2>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
-            An esoteric magnetism system developed by Magis Dodie, inspired by Javanese spiritual traditions. Sandeep Sharma completed Master-level training directly under the founder.
+            Ultimate Javanese Magnetism explores the relationship between the human energetic framework and subtle energies through a structured system of magnetism practices. The approach focuses on developing energy sensitivity and working with selected practices involving access, attraction, absorption, amplification and programming of energy.
           </p>
+        </div>
+
+        <div className="mb-10 grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Javanese-inspired landscapes and practice">
+          {[
+            { src: '/images/ujm/temple-gateway.jpg', alt: 'Ancient stone temple gateway framed by misty hills' },
+            { src: '/images/ujm/borobudur-sunrise.jpg', alt: 'Stone stupas at sunrise above a misty landscape' },
+            { src: '/images/ujm/forest-temple.jpg', alt: 'A Javanese-style stone temple in a forest clearing' },
+            { src: '/images/ujm/batik-pattern.jpg', alt: 'Traditional gold batik pattern on a dark background' },
+          ].map((image) => (
+            <div key={image.src} className="relative h-28 overflow-hidden rounded-2xl sm:h-40">
+              <Image src={image.src} alt={image.alt} fill sizes="(min-width: 640px) 25vw, 50vw" className="object-cover" />
+            </div>
+          ))}
         </div>
 
         <div className="grid items-stretch gap-5 lg:grid-cols-12 lg:gap-6">
@@ -52,6 +65,25 @@ export function EnergyShift() {
               <p className="mt-2 max-w-sm text-sm leading-relaxed text-on-dark/80">Master-level training completed directly under UJM founder Magis Dodie.</p>
             </div>
           </article>
+        </div>
+
+        <div className="mt-10">
+          <div className="mx-auto mb-5 max-w-2xl text-center">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-bronze">Choose your path</p>
+            <h3 className="mt-2 font-serif text-3xl text-ink sm:text-4xl">Two Ways to Experience UJM</h3>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2">
+            <article className="flex flex-col rounded-2xl border border-sanctuary/10 bg-white p-6 sm:p-7">
+              <h4 className="font-serif text-2xl text-ink">Individual Sessions</h4>
+              <p className="mt-2 flex-1 leading-relaxed text-ink-muted">Explore selected UJM practices according to your personal goals, interests and suitability.</p>
+              <a href="#individual-ujm-sessions" className="mt-5 inline-flex w-fit rounded-lg bg-sanctuary px-4 py-2.5 text-sm font-semibold text-on-dark transition-colors hover:bg-sanctuary-raised">Explore Individual Sessions</a>
+            </article>
+            <article className="flex flex-col rounded-2xl border border-sanctuary/10 bg-white p-6 sm:p-7">
+              <h4 className="font-serif text-2xl text-ink">Training &amp; Initiation</h4>
+              <p className="mt-2 flex-1 leading-relaxed text-ink-muted">Discover selected learning and individual initiation opportunities under Sacred Energy Vastu, subject to programme authorisation.</p>
+              <a href="#learn-ujm" className="mt-5 inline-flex w-fit rounded-lg border border-sanctuary/20 px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-linen">Discover UJM Training</a>
+            </article>
+          </div>
         </div>
       </div>
     </section>

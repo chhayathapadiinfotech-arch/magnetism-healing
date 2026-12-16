@@ -4,6 +4,8 @@ import { Hero } from '@/components/hero'
 import { EnergyShift } from '@/components/energy-shift'
 import { Philosophy } from '@/components/philosophy'
 import { Offerings } from '@/components/offerings'
+import { ServiceCatalogue } from '@/components/service-catalogue'
+import { LearnUjm } from '@/components/learn-ujm'
 import { GuideTestimonials } from '@/components/guide-testimonials'
 import { FaqBooking } from '@/components/faq-booking'
 import { SiteFooter } from '@/components/site-footer'
@@ -17,6 +19,8 @@ export default function Page() {
         <Hero />
         <EnergyShift />
         <Philosophy />
+        <ServiceCatalogue />
+        <LearnUjm />
         <Offerings />
         <GuideTestimonials />
         <FaqBooking />

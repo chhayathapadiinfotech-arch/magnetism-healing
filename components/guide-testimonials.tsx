@@ -1,12 +1,14 @@
 'use client'
 
 import { useState } from 'react'
+import { useBooking } from '@/components/booking/booking-provider'
 import Image from 'next/image'
-import { ChevronLeft, ChevronRight, Quote, Star } from 'lucide-react'
+import { ArrowRight, ChevronLeft, ChevronRight, Quote, Star } from 'lucide-react'
 import { TESTIMONIALS } from '@/lib/content'
 import { cn } from '@/lib/utils'
 
 export function GuideTestimonials() {
+  const { openBooking } = useBooking()
   const [index, setIndex] = useState(0)
   const t = TESTIMONIALS[index]
   const go = (dir: 1 | -1) => setIndex((i) => (i + dir + TESTIMONIALS.length) % TESTIMONIALS.length)
@@ -28,16 +30,35 @@ export function GuideTestimonials() {
             <p className="absolute left-6 top-6 rounded-full border border-white/25 bg-sanctuary/70 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-gold backdrop-blur-sm">Your Guide</p>
             <div className="absolute inset-x-6 bottom-5">
               <h2 className="font-serif text-4xl leading-tight sm:text-5xl">Sandeep Sharma</h2>
-              <p className="mt-2 max-w-xs text-sm leading-relaxed text-on-dark/85">Founder, Sacred Energy Vastu · Master-Level UJM Practitioner</p>
+              <p className="mt-2 max-w-xs text-sm leading-relaxed text-on-dark/85">Founder of Sacred Energy Vastu | Master-Level UJM Practitioner</p>
             </div>
           </div>
           <div className="flex flex-col gap-6 p-6 sm:p-7">
-            <p className="leading-relaxed text-on-dark/80">
-              Sandeep Sharma completed Master-level training in Ultimate Javanese Magnetism directly under its founder,
-              Magis Dodie. His training includes advanced energy practices and initiation methods. Through Sacred Energy
-              Vastu, he offers selected spiritual-wellness sessions and training enquiries, with programme scope subject
-              to authorisation. UJM is an esoteric practice and does not promise specific outcomes.
-            </p>
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">Meet your UJM practitioner</p>
+              <p className="mt-3 leading-relaxed text-on-dark/80">
+                Sandeep Sharma completed Master-level training in Ultimate Javanese Magnetism directly under its founder,
+                Magis Dodie. His training encompasses advanced energy-connection practices, magnetism techniques,
+                specialised mantras, higher-level initiations and practitioner-initiation methods.
+              </p>
+              <p className="mt-3 leading-relaxed text-on-dark/80">
+                Through Sacred Energy Vastu, he offers individual sessions and enquiries about appropriately authorised
+                training and initiation for people in India exploring personal magnetism, energy awareness, emotional
+                balance, confidence, charisma and spiritual development. His aim is to make the practice accessible while
+                clarifying programme scope and permissions before enrolment.
+              </p>
+              <p className="mt-4 border-l-2 border-gold pl-3 text-sm leading-relaxed text-gold-soft">
+                Training lineage: Direct training under Magis Dodie, founder of Ultimate Javanese Magnetism.
+              </p>
+              <button
+                type="button"
+                onClick={() => openBooking('javanese')}
+                className="mt-5 inline-flex items-center gap-2 rounded-lg bg-gold px-4 py-2.5 text-sm font-semibold text-sanctuary transition-colors hover:bg-gold-deep"
+              >
+                Begin Your UJM Journey
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </button>
+            </div>
           <dl className="mt-auto grid grid-cols-2 divide-x divide-on-dark/15 rounded-2xl border border-on-dark/10 bg-sanctuary-raised py-4">
             <div className="flex flex-col items-center gap-0.5">
               <dt className="sr-only">Workshops</dt>
