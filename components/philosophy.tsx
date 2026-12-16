@@ -5,6 +5,15 @@ import { ArrowRight } from 'lucide-react'
 import { useBooking } from '@/components/booking/booking-provider'
 import { CHAPTERS } from '@/lib/content'
 
+const PRACTICE_AREAS = [
+  ['Personal Magnetism', 'Energy awareness, sensitivity, magnetic presence and inner-strength practices.'],
+  ['Chakra & Aura Concepts', 'Selected chakra, aura, energy-balancing and higher-energy practices.'],
+  ['Emotional Support', 'Practices for reflection, relaxation and personal energy awareness.'],
+  ['Presence & Intentions', 'Confidence, communication presence, relationship and abundance intentions.'],
+  ['Advanced Practices', 'Selected mantras, magnetised water, magnetic gazing and object practices, where suitable.'],
+  ['Cosmic & Planetary Concepts', 'Macrocosm, microcosm, planetary, Yin and Yang and related UJM concepts.'],
+] as const
+
 export function Philosophy() {
   const { openBooking } = useBooking()
 
@@ -14,7 +23,7 @@ export function Philosophy() {
         <div className="flex flex-col items-start gap-5 self-start lg:sticky lg:top-24 lg:col-span-5">
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-bronze">The Philosophy</p>
           <h2 className="font-serif text-4xl leading-tight text-balance text-ink lg:text-5xl">
-            Ancient Magnetic Wisdom, <em className="text-leaf">Practically Applied</em>
+            A Structured Practice for <em className="text-leaf">Personal Magnetism</em>
           </h2>
           <figure className="flex flex-col gap-2">
             <Image
@@ -31,7 +40,7 @@ export function Philosophy() {
             onClick={() => openBooking('javanese')}
             className="inline-flex items-center gap-2 rounded-lg bg-sanctuary px-5 py-3 text-sm font-semibold text-on-dark transition-colors hover:bg-sanctuary-raised"
           >
-            Inquire About Javanese Magnetism
+            Explore UJM Sessions
             <ArrowRight className="size-4 text-gold" aria-hidden="true" />
           </button>
         </div>
@@ -47,6 +56,21 @@ export function Philosophy() {
             </li>
           ))}
         </ol>
+      </div>
+      <div className="mx-auto mt-16 max-w-6xl px-5">
+        <div className="mb-7 max-w-2xl">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-bronze">Selected UJM practice areas</p>
+          <h3 className="mt-2 font-serif text-3xl text-ink">Explore the breadth of the practice</h3>
+          <p className="mt-2 text-sm leading-relaxed text-ink-muted">These customer-facing themes organise topics described in the training material; they are not official UJM course titles. Specific practices depend on suitability, consent and authorisation.</p>
+        </div>
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {PRACTICE_AREAS.map(([title, description]) => (
+            <li key={title} className="rounded-2xl border border-sanctuary/10 bg-white p-5">
+              <h4 className="font-serif text-xl text-ink">{title}</h4>
+              <p className="mt-2 text-sm leading-relaxed text-ink-muted">{description}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

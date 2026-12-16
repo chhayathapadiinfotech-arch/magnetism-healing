@@ -21,6 +21,11 @@ export function FaqBooking() {
               </AccordionItem>
             ))}
           </Accordion>
+          <aside className="rounded-2xl border border-sanctuary/10 bg-card p-5 text-sm leading-relaxed text-ink-muted">
+            <h3 className="font-semibold text-ink">Important practice information</h3>
+            <p className="mt-2">UJM is an esoteric and spiritual practice. References to energy, chakras, aura and magnetism describe the practice framework, not scientifically established mechanisms or medical efficacy. Sessions do not diagnose, prevent, treat or cure health conditions and are not a substitute for professional healthcare. Results vary and are not guaranteed.</p>
+            <p className="mt-2">All sessions and training are voluntary and consent-based. Official UJM branding, certification and teaching permissions require the founder’s authorisation. Ancient Middle East Magnetism is a separate programme and is not included in these UJM offerings.</p>
+          </aside>
         </div>
         <div className="lg:col-span-6">
           <div id="book" className="flex flex-col gap-6 rounded-3xl border border-sanctuary/10 bg-card p-7 shadow-sm lg:sticky lg:top-24">

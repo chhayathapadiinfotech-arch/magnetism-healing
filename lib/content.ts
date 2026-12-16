@@ -7,14 +7,14 @@ export function whatsappLink(message?: string) {
 }
 
 export const NAV_LINKS = [
-  { label: 'The Shift', href: '#shift' },
-  { label: 'Javanese Magnetism', href: '#philosophy' },
-  { label: 'Offerings', href: '#offerings' },
-  { label: 'Guide', href: '#guide' },
+  { label: 'About UJM', href: '#shift' },
+  { label: 'UJM Framework', href: '#philosophy' },
+  { label: 'Sessions & Training', href: '#offerings' },
+  { label: 'About Sandeep', href: '#guide' },
   { label: 'FAQ', href: '#faq' },
 ] as const
 
-export type OfferingId = 'healing' | 'javanese' | 'reset'
+export type OfferingId = 'healing' | 'javanese' | 'reset' | 'training'
 export type IntentionId = 'all' | 'stress' | 'learn' | 'presence'
 
 export const INTENTIONS: { id: IntentionId; label: string; match?: OfferingId }[] = [
@@ -43,12 +43,12 @@ export const OFFERINGS: Offering[] = [
     image: '/images/bio-magnetic.png',
     imageAlt: 'Open palms resting in calm meditation in warm light',
     badge: 'Online & In-Person · 60 min',
-    summary: 'A personal session to release energetic heaviness and restore natural bio-magnetic flow.',
+    summary: 'A supportive spiritual-wellness session using selected magnetism practices for relaxation and personal reflection.',
     points: [
       'Gentle intake to understand your current state',
-      'Guided bio-magnetic realignment',
-      'Release of stress and stagnant energy',
-      'Simple aftercare practices to carry forward',
+      'A conversation about your intentions',
+      'Selected magnetism practices, with consent',
+      'Time for reflection and personal aftercare',
     ],
     cta: 'Book Healing Session',
   },
@@ -57,13 +57,13 @@ export const OFFERINGS: Offering[] = [
     title: 'The Ultimate Javanese Magnetism',
     image: '/images/javanese.png',
     imageAlt: 'Tranquil Javanese temple courtyard at golden hour',
-    badge: 'Structured Training · Cohort',
-    summary: 'A time-honoured path to awaken inner magnetic presence and conscious energy mastery.',
+    badge: 'Selected UJM practices · By appointment',
+    summary: 'Explore personal magnetism and subtle-energy practices through selected elements of the UJM framework.',
     points: [
       'Foundations of Javanese magnetic discipline',
       'Breath, stillness and presence practices',
       'Experiential, mentor-guided sessions',
-      'Pathway to practise with others ethically',
+      'Practices explored at your pace and with consent',
     ],
     cta: 'Apply / Book Call',
     signature: true,
@@ -82,6 +82,21 @@ export const OFFERINGS: Offering[] = [
       'A short daily ritual to stay centred',
     ],
     cta: 'Book Reset Session',
+  },
+  {
+    id: 'training',
+    title: 'UJM Training & Initiation Enquiry',
+    image: '/images/workshop.png',
+    imageAlt: 'A small group gathered for a guided practice',
+    badge: 'Scope confirmed before enrolment',
+    summary: 'Enquire about individual learning and initiation in selected energy traditions, subject to programme-specific authorisation.',
+    points: [
+      'Individual or small-group format, if available',
+      'Selected energy awareness and magnetism practices',
+      'Initiation only where specifically authorised',
+      'No official UJM certification is implied',
+    ],
+    cta: 'Enquire About Training',
   },
 ]
 
@@ -105,20 +120,20 @@ export const SHIFT_CARDS = [
 
 export const CHAPTERS = [
   {
-    title: 'Natural Bio-Magnetic Flow',
-    body: 'How subtle energetic alignment directly shapes peace, focus, and daily resilience — and why small shifts in your field change how every day feels.',
+    title: 'A system developed by Magis Dodie',
+    body: 'Ultimate Javanese Magnetism is an esoteric magnetism system developed by Magis Dodie, inspired by Javanese spiritual traditions. Its energy concepts describe the framework of the practice, not scientifically established human physiology.',
   },
   {
-    title: 'The Ultimate Javanese Magnetism',
-    body: 'A dedicated, time-honoured path to awaken inner magnetic presence, deep stillness, and conscious energy mastery — taught step by step, with care.',
+    title: 'The UJM framework',
+    body: 'The training describes connecting with an energy source, attracting and absorbing energy, amplifying the connection, then programming and directing it toward an intention. These are spiritual practice concepts.',
   },
   {
-    title: 'Awareness Without Fear',
-    body: 'Practical, honest guidance. Zero superstition, zero fear-based claims — only grounded awareness you can understand and feel for yourself.',
+    title: 'Selected personal practices',
+    body: 'Sessions may explore personal magnetism, energy awareness, chakra and aura concepts, emotional reflection, confidence and selected advanced practices, according to suitability and consent.',
   },
   {
-    title: 'Sustainable Daily Harmony',
-    body: 'Simple conscious practices you can carry effortlessly into everyday life, so the calm you find in session stays with you long after.',
+    title: 'A clear and ethical approach',
+    body: 'Experiences are subjective and outcomes are not guaranteed. UJM is a spiritual practice, not a substitute for medical, mental-health or other professional care.',
   },
 ] as const
 
@@ -151,20 +166,44 @@ export const TESTIMONIALS = [
 
 export const FAQS = [
   {
+    q: 'What is Ultimate Javanese Magnetism?',
+    a: 'UJM is an esoteric magnetism system developed by Magis Dodie and inspired by Javanese spiritual traditions. Its energy model describes the practice, not a scientifically established explanation of human physiology.',
+  },
+  {
+    q: 'What training has Sandeep completed?',
+    a: 'Sandeep Sharma has completed Master-level training in UJM directly under its founder, Magis Dodie. This describes his training and does not itself imply permission to issue official UJM certification or teach the complete curriculum.',
+  },
+  {
+    q: 'Can I learn or receive initiation in UJM?',
+    a: 'You can enquire about selected learning and individual initiation opportunities. Programme scope and authorisation will be explained before enrolment. Official UJM certification, practitioner recognition and teaching permissions require the founder’s express authorisation.',
+  },
+  {
+    q: 'Does UJM replace medical treatment?',
+    a: 'No. UJM is an esoteric and spiritual practice. It does not diagnose, prevent, treat or cure medical or mental-health conditions and is not a substitute for professional healthcare.',
+  },
+  {
+    q: 'Are outcomes guaranteed?',
+    a: 'No. Experiences are subjective and vary by individual. No outcomes are guaranteed for health, relationships, business, finances or other personal circumstances.',
+  },
+  {
+    q: 'Are practices always voluntary?',
+    a: 'Yes. Sessions and training are consent-based. Trance, sleep-induction or influence-related techniques require informed consent and appropriate safeguards; no practice is intended to control another person or override their choices.',
+  },
+  {
     q: 'What does a Magnetism Healing session feel like?',
-    a: 'Most people describe a deep, quiet calm — a gentle warmth or lightness as tension releases. You stay fully clothed and comfortable throughout. Nothing is forced; the session simply helps your natural bio-magnetic flow settle back into balance.',
+    a: 'People may experience sessions differently. Practices are voluntary and explained in advance; you remain in control throughout. No particular sensation or outcome is promised.',
   },
   {
     q: 'What makes The Ultimate Javanese Magnetism unique?',
-    a: 'It is a structured, time-honoured discipline focused on awakening your own inner magnetic presence rather than relying on an outside healer. Through breath, stillness and mentor-guided practice, you learn conscious energy mastery you keep for life.',
+    a: 'UJM uses a framework of accessing, attracting, absorbing, amplifying, programming and directing subtle energy. This describes the system’s spiritual model, not a scientifically established mechanism.',
   },
   {
     q: 'Is an online session as effective as in-person?',
-    a: 'Yes. Magnetic alignment works through focused awareness, so distance is not a barrier. Many clients prefer online sessions from the comfort of home. In-person sessions are available in Greater Noida for those who want them.',
+    a: 'Selected distance practices may be offered where suitable. Experiences are subjective and cannot be guaranteed. In-person sessions are available in Greater Noida by appointment.',
   },
   {
     q: 'Is your approach ethical and fear-free?',
-    a: 'Completely. There are no fear-based claims, no superstition and no pressure. Every session is non-invasive and explained clearly. Magnetism Healing complements — never replaces — professional medical care.',
+    a: 'Sessions are voluntary and consent-based. UJM is a spiritual practice and does not replace professional medical or mental-health care.',
   },
   {
     q: 'How should I prepare for my first session?',

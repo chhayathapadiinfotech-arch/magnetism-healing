@@ -17,9 +17,9 @@ const manrope = Manrope({
 })
 
 export const metadata: Metadata = {
-  title: 'Sacred Energy Vastu | Magnetism Healing & The Ultimate Javanese Magnetism',
+  title: 'Sacred Energy Vastu | Ultimate Javanese Magnetism',
   description:
-    'Authentic Magnetism Healing and the timeless discipline of Javanese Magnetism. 1-on-1 sessions, energy resets and signature training — online and in Greater Noida.',
+    'Explore Ultimate Javanese Magnetism, an esoteric practice developed by Magis Dodie. Selected sessions and authorised training enquiries with Sandeep Sharma in India.',
   generator: 'v0.app',
   icons: {
     icon: '/images/emblem.png',

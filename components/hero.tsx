@@ -25,14 +25,14 @@ export function Hero() {
           className="animate-rise-in mx-auto mt-7 max-w-3xl font-serif text-5xl leading-[1.06] text-balance lg:text-6xl"
           style={{ animationDelay: '80ms' }}
         >
-          Step Into Calm, Grounded <em className="text-gold">Personal Magnetism</em>
+          Explore the Practice of <em className="text-gold">Personal Magnetism</em>
         </h1>
         <p
           className="animate-rise-in mx-auto mt-5 max-w-xl leading-relaxed text-pretty text-on-dark/75"
           style={{ animationDelay: '160ms' }}
         >
-          Experience authentic Magnetism Healing and the timeless discipline of Javanese Magnetism—clearing energetic
-          heaviness through conscious awareness, never fear.
+          Discover Ultimate Javanese Magnetism, an esoteric system developed by Magis Dodie, through selected personal
+          sessions and appropriately authorised learning opportunities.
         </p>
         <div className="animate-rise-in mt-8 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: '240ms' }}>
           <button
@@ -40,13 +40,13 @@ export function Hero() {
             onClick={() => openBooking()}
             className="rounded-lg bg-gold px-6 py-3 text-sm font-semibold text-sanctuary transition-colors hover:bg-gold-deep"
           >
-            Reserve a Consultation
+            Explore UJM Sessions
           </button>
           <a
-            href="#shift"
+            href="#offerings"
             className="inline-flex items-center justify-center gap-2 rounded-lg border border-on-dark/25 bg-on-dark/5 px-6 py-3 text-sm font-semibold text-on-dark backdrop-blur transition-colors hover:bg-on-dark/10"
           >
-            Explore the Shift
+            Sessions &amp; Training
             <ArrowDown className="size-4" aria-hidden="true" />
           </a>
         </div>

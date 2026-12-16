@@ -15,7 +15,7 @@ export function Offerings() {
   return (
     <section id="offerings" className="scroll-mt-16 bg-linen py-16 lg:py-20">
       <div className="mx-auto flex max-w-6xl flex-col items-center px-5">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-bronze">Offerings</p>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-bronze">UJM Individual Sessions &amp; Training Enquiries</p>
         <h2 className="mt-3 text-center font-serif text-4xl leading-tight text-balance text-ink lg:text-5xl">
           What brings you <em className="text-leaf">here?</em>
         </h2>
@@ -42,7 +42,7 @@ export function Offerings() {
           })}
         </div>
 
-        <div className="mt-10 grid w-full grid-cols-1 items-stretch gap-6 lg:grid-cols-3">
+        <div className="mt-10 grid w-full grid-cols-1 items-stretch gap-6 md:grid-cols-2 xl:grid-cols-4">
           {OFFERINGS.map((o) => {
             const isRec = recommended === o.id
             const dimmed = recommended && !isRec
@@ -69,7 +69,7 @@ export function Offerings() {
                   <div className="absolute top-3 left-3 flex gap-2">
                     {o.signature && (
                       <span className="rounded-full bg-gold px-2.5 py-1 text-[10px] font-bold tracking-widest text-sanctuary">
-                        SIGNATURE PROGRAM
+                        SIGNATURE UJM OFFERING
                       </span>
                     )}
                     {isRec && (
