@@ -3,20 +3,21 @@
 import { useState } from 'react'
 import { useBooking } from '@/components/booking/booking-provider'
 import Image from 'next/image'
-import { ArrowRight, ChevronLeft, ChevronRight, Quote, Star } from 'lucide-react'
+import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, Quote, Star } from 'lucide-react'
 import { TESTIMONIALS } from '@/lib/content'
 import { cn } from '@/lib/utils'
 
 export function GuideTestimonials() {
   const { openBooking } = useBooking()
   const [index, setIndex] = useState(0)
+  const [bioExpanded, setBioExpanded] = useState(false)
   const t = TESTIMONIALS[index]
   const go = (dir: 1 | -1) => setIndex((i) => (i + dir + TESTIMONIALS.length) % TESTIMONIALS.length)
 
   return (
     <section id="guide" className="scroll-mt-16 bg-card py-16">
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-stretch gap-8 px-5 lg:grid-cols-12">
-        <div className="overflow-hidden rounded-3xl bg-sanctuary text-on-dark shadow-xl shadow-sanctuary/10 lg:col-span-5">
+        <div className="w-full overflow-hidden rounded-3xl bg-sanctuary text-on-dark shadow-xl shadow-sanctuary/10 lg:col-span-5">
           <div className="relative h-72 sm:h-96 lg:h-[22rem]">
             <Image
               src="/images/sandeep-sharma.webp"
@@ -41,23 +42,38 @@ export function GuideTestimonials() {
                 Magis Dodie. His training encompasses advanced energy-connection practices, magnetism techniques,
                 specialised mantras, higher-level initiations and practitioner-initiation methods.
               </p>
-              <p className="mt-3 leading-relaxed text-on-dark/80">
-                Through Sacred Energy Vastu, he offers individual sessions and enquiries about appropriately authorised
-                training and initiation for people in India exploring personal magnetism, energy awareness, emotional
-                balance, confidence, charisma and spiritual development. His aim is to make the practice accessible while
-                clarifying programme scope and permissions before enrolment.
-              </p>
-              <p className="mt-4 border-l-2 border-gold pl-3 text-sm leading-relaxed text-gold-soft">
-                Training lineage: Direct training under Magis Dodie, founder of Ultimate Javanese Magnetism.
-              </p>
-              <button
-                type="button"
-                onClick={() => openBooking('javanese')}
-                className="mt-5 inline-flex items-center gap-2 rounded-lg bg-gold px-4 py-2.5 text-sm font-semibold text-sanctuary transition-colors hover:bg-gold-deep"
-              >
-                Begin Your UJM Journey
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </button>
+              <div className="mt-3 flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setBioExpanded((expanded) => !expanded)}
+                  aria-expanded={bioExpanded}
+                  className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-on-dark/25 px-4 py-2 text-sm font-semibold text-gold transition-colors hover:bg-on-dark/10"
+                >
+                  {bioExpanded ? 'Read less' : 'Read more'}
+                  <ChevronDown className={cn('size-4 transition-transform', bioExpanded && 'rotate-180')} aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openBooking('javanese')}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-gold px-4 py-2.5 text-sm font-semibold text-sanctuary transition-colors hover:bg-gold-deep"
+                >
+                  Begin Your UJM Journey
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </button>
+              </div>
+              {bioExpanded && (
+                <div className="animate-rise-in">
+                  <p className="mt-3 leading-relaxed text-on-dark/80">
+                    Through Sacred Energy Vastu, he offers individual sessions and enquiries about appropriately authorised
+                    training and initiation for people in India exploring personal magnetism, energy awareness, emotional
+                    balance, confidence, charisma and spiritual development. His aim is to make the practice accessible while
+                    clarifying programme scope and permissions before enrolment.
+                  </p>
+                  <p className="mt-4 border-l-2 border-gold pl-3 text-sm leading-relaxed text-gold-soft">
+                    Training lineage: Direct training under Magis Dodie, founder of Ultimate Javanese Magnetism.
+                  </p>
+                </div>
+              )}
             </div>
           <dl className="mt-auto grid grid-cols-2 divide-x divide-on-dark/15 rounded-2xl border border-on-dark/10 bg-sanctuary-raised py-4">
             <div className="flex flex-col items-center gap-0.5">
@@ -75,7 +91,7 @@ export function GuideTestimonials() {
         </div>
 
         <div
-          className="flex flex-col justify-between gap-8 rounded-3xl bg-linen p-7 lg:col-span-7"
+          className="flex min-h-[28rem] w-full flex-col justify-between gap-8 rounded-3xl bg-linen p-6 sm:p-8 lg:col-span-7 lg:min-h-[36rem] lg:p-10"
           role="region"
           aria-roledescription="carousel"
           aria-label="Client voices"
